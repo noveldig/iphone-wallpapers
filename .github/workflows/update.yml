@@ -20,18 +20,20 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Fetch latest wallpapers from Unsplash & Pexels
+      - name: Scrape Pexels wallpapers by category
         env:
-          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
-          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          ENABLE_LOCAL_CACHE: "false"
         run: python fetch_wallpapers.py
 
-      - name: Commit and push updated JSON
+      - name: Commit and push updated JSON and cache
         id: commit_step
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           git add wallpapers.json
+          if [ -d "cache" ]; then
+            git add cache
+          fi
           if git diff --staged --quiet; then
             echo "updated=false" >> $GITHUB_OUTPUT
           else
@@ -40,7 +42,7 @@ jobs:
             echo "updated=true" >> $GITHUB_OUTPUT
           fi
 
-      - name: Send weekly email digest via Resend
+      - name: Send weekly email digest via Resend (optional)
         if: steps.commit_step.outputs.updated == 'true'
         env:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
