@@ -1,0 +1,49 @@
+name: Update iPhone Wallpapers
+
+on:
+  schedule:
+    - cron: '0 1 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-wallpapers:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Fetch latest wallpapers from Unsplash & Pexels
+        env:
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+        run: python fetch_wallpapers.py
+
+      - name: Commit and push updated JSON
+        id: commit_step
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add wallpapers.json
+          if git diff --staged --quiet; then
+            echo "updated=false" >> $GITHUB_OUTPUT
+          else
+            git commit -m "chore: update weekly wallpapers"
+            git push
+            echo "updated=true" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Send weekly email digest via Resend
+        if: steps.commit_step.outputs.updated == 'true'
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
+          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: python notify_email.py
