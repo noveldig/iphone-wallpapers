@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wallpapers — iPhone 13 Pro 精选集</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg: #fbfbfd;
+      --surface: #ffffff;
+      --text-primary: #1d1d1f;
+      --text-secondary: #86868b;
+      --pill-bg: rgba(0, 0, 0, 0.05);
+      --pill-active-bg: #1d1d1f;
+      --pill-active-text: #ffffff;
+      --border: rgba(0, 0, 0, 0.06);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+      --fav-color: #ff3b30;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000000;
+        --surface: #161618;
+        --text-primary: #f5f5f7;
+        --text-secondary: #86868b;
+        --pill-bg: rgba(255, 255, 255, 0.08);
+        --pill-active-bg: #f5f5f7;
+        --pill-active-text: #000000;
+        --border: rgba(255, 255, 255, 0.08);
+        --shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+        --fav-color: #ff453a;
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", sans-serif;
+      line-height: 1.5;
+      padding: 64px 24px 96px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 40px; }
+    h1 { font-size: 32px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .subtitle { font-size: 14px; color: var(--text-secondary); letter-spacing: 0.02em; }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .week-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .week-btn:hover { color: var(--text-primary); border-color: var(--text-secondary); }
+    .week-btn.active {
+      background: var(--surface);
+      color: var(--text-primary);
+      border-color: var(--text-primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .filter-btn {
+      appearance: none;
+      border: none;
+      background: var(--pill-bg);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .filter-btn:hover { opacity: 0.8; }
+    .filter-btn.active { background: var(--pill-active-bg); color: var(--pill-active-text); }
+
+    .backup-toolbar {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+      padding: 12px 18px;
+      border-radius: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .backup-toolbar.visible { display: flex; }
+
+    .backup-info { font-size: 12px; color: var(--text-secondary); margin-right: 4px; }
+
+    .backup-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--pill-bg);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 7px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: opacity 0.2s ease, background 0.2s ease;
+    }
+
+    .backup-btn:hover { opacity: 0.82; }
+    .backup-btn.primary {
+      background: var(--pill-active-bg);
+      color: var(--pill-active-text);
+      border-color: transparent;
+    }
+
+    .backup-status { font-size: 12px; color: var(--text-secondary); min-height: 18px; }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 32px;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: 28px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+      cursor: pointer;
+    }
+
+    .card:hover { transform: translateY(-6px); }
+
+    .preview-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1170 / 2532;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #1c1c1e;
+    }
+
+    .preview-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .card:hover .preview-box img { transform: scale(1.03); }
+
+    .card-top-bar {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .week-badge {
+      background: rgba(0, 0, 0, 0.42);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 10px;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .heart-btn {
+      pointer-events: auto;
+      appearance: none;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.36);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: rgba(255, 255, 255, 0.88);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .heart-btn:hover { transform: scale(1.1); background: rgba(0, 0, 0, 0.55); }
+    .heart-btn.active { color: var(--fav-color); background: rgba(255, 255, 255, 0.92); }
+    .heart-btn svg { width: 15px; height: 15px; fill: currentColor; }
+
+    .lockscreen-overlay {
+      position: absolute;
+      top: 14%;
+      left: 0;
+      right: 0;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.92);
+      pointer-events: none;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .card:hover .lockscreen-overlay { opacity: 1; }
+    .lock-date { font-size: 11px; font-weight: 500; letter-spacing: 0.04em; }
+    .lock-time { font-size: 42px; font-weight: 600; line-height: 1.05; letter-spacing: -0.03em; }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 6px 4px;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-source { font-size: 12px; color: var(--text-secondary); flex-shrink: 0; }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.84);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 24px;
+      overflow-y: auto;
+    }
+
+    .modal.open { display: flex; }
+
+    .modal-stage {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      max-width: 92vw;
+    }
+
+    .modal-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .modal-viewer-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-arrow-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .nav-arrow-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.22);
+      transform: scale(1.06);
+    }
+
+    .nav-arrow-btn:disabled { opacity: 0.25; cursor: not-allowed; }
+
+    .nav-arrow-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .modal-img-wrap {
+      height: 70vh;
+      aspect-ratio: 1170 / 2532;
+      border-radius: 36px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      border: 3px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .modal-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+
+    .modal-side {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 236px;
+      color: #ffffff;
+    }
+
+    .meta-panel {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 24px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 12px;
+    }
+
+    .meta-label { color: rgba(255, 255, 255, 0.56); flex-shrink: 0; }
+
+    .meta-value {
+      color: rgba(255, 255, 255, 0.94);
+      font-weight: 500;
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .qr-panel {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 28px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      color: #ffffff;
+    }
+
+    .qr-box {
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .qr-box img, .qr-box canvas {
+      display: block;
+      width: 136px !important;
+      height: 136px !important;
+    }
+
+    .qr-title { font-size: 14px; font-weight: 500; letter-spacing: -0.01em; }
+    .qr-desc { font-size: 12px; color: rgba(255, 255, 255, 0.6); line-height: 1.4; }
+    .modal-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: center; }
+
+    .btn-download {
+      background: #ffffff;
+      color: #000000;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 10px 22px;
+      border-radius: 999px;
+      transition: opacity 0.2s;
+    }
+
+    .btn-download:hover { opacity: 0.88; }
+
+    .btn-fav-modal {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn-fav-modal.active { background: var(--fav-color); color: #ffffff; }
+    .btn-fav-modal svg { width: 14px; height: 14px; fill: currentColor; }
+
+    .btn-close {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: none;
+      font-size: 14px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 760px) {
+      .modal-stage { flex-direction: column; gap: 16px; }
+      .qr-panel { display: none; }
+      .modal-side { width: 100%; max-width: 340px; }
+      .modal-img-wrap { height: 52vh; }
+      .nav-arrow-btn { width: 38px; height: 38px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>iPhone 13 Pro 墙纸馆</h1>
+      <p class="subtitle">1170 × 2532 · 19.5:9 点对点原生比例 · 近 4 周精选归档</p>
+    </header>
+
+    <div class="controls">
+      <nav class="filter-bar" id="weekBar"></nav>
+
+      <nav class="filter-bar" id="categoryBar">
+        <button class="filter-btn active" data-category="all">全部风格</button>
+        <button class="filter-btn" data-category="apple">极简科技</button>
+        <button class="filter-btn" data-category="photography">自然摄影</button>
+        <button class="filter-btn" data-category="oled">OLED 纯黑</button>
+        <button class="filter-btn" data-category="favorites" id="favTabBtn">我的收藏 (0)</button>
+      </nav>
+    </div>
+
+    <section class="backup-toolbar" id="backupToolbar" aria-label="收藏备份管理">
+      <span class="backup-info">本地收藏迁移：</span>
+      <button class="backup-btn primary" id="exportFavBtn" type="button">导出 JSON</button>
+      <button class="backup-btn" id="importFavBtn" type="button">导入 JSON</button>
+      <input type="file" id="importFileInput" accept="application/json,.json" style="display:none;" />
+      <span class="backup-status" id="backupStatus"></span>
+    </section>
+
+    <main class="gallery" id="gallery"></main>
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="modal-stage">
+      <div class="modal-left">
+        <div class="modal-viewer-row">
+          <button class="nav-arrow-btn" id="prevBtn" type="button" title="上一张 (←)">
+            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+
+          <div class="modal-img-wrap">
+            <img id="modalImg" src="" alt="Preview" />
+          </div>
+
+          <button class="nav-arrow-btn" id="nextBtn" type="button" title="下一张 (→)">
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+
+        <div class="modal-actions">
+          <a id="downloadLink" class="btn-download" href="#" target="_blank" rel="noopener">查看 / 保存原图</a>
+          <button class="btn-fav-modal" id="modalFavBtn" type="button">
+            <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            <span id="modalFavText">收藏</span>
+          </button>
+          <button class="btn-close" id="closeModal" type="button">关闭</button>
+        </div>
+      </div>
+
+      <aside class="modal-side">
+        <div class="meta-panel">
+          <div class="meta-row">
+            <span class="meta-label">序号</span>
+            <span class="meta-value" id="metaIndex">1 / 1</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">摄影师</span>
+            <span class="meta-value" id="metaPhotographer">—</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">来源平台</span>
+            <span class="meta-value" id="metaSource">—</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">分辨率</span>
+            <span class="meta-value">1170 × 2532</span>
+          </div>
+        </div>
+
+        <div class="qr-panel">
+          <div class="qr-box" id="qrcode"></div>
+          <div>
+            <div class="qr-title">iPhone 扫码保存</div>
+            <p class="qr-desc">相机扫一扫直达无损原图，长按存入相册</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "iphone13pro_favorite_wallpapers_v1";
+
+    let remoteWallpapers = [];
+    let favorites = loadFavorites();
+    let currentWeek = "all";
+    let currentCategory = "all";
+    let activeList = [];
+    let activeIndex = -1;
+
+    const galleryEl = document.getElementById("gallery");
+    const weekBarEl = document.getElementById("weekBar");
+    const categoryBtns = document.querySelectorAll("#categoryBar .filter-btn");
+    const favTabBtn = document.getElementById("favTabBtn");
+    const backupToolbar = document.getElementById("backupToolbar");
+    const exportFavBtn = document.getElementById("exportFavBtn");
+    const importFavBtn = document.getElementById("importFavBtn");
+    const importFileInput = document.getElementById("importFileInput");
+    const backupStatus = document.getElementById("backupStatus");
+    const modal = document.getElementById("modal");
+    const modalImg = document.getElementById("modalImg");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const downloadLink = document.getElementById("downloadLink");
+    const modalFavBtn = document.getElementById("modalFavBtn");
+    const modalFavText = document.getElementById("modalFavText");
+    const closeModal = document.getElementById("closeModal");
+    const qrcodeContainer = document.getElementById("qrcode");
+    const metaIndex = document.getElementById("metaIndex");
+    const metaPhotographer = document.getElementById("metaPhotographer");
+    const metaSource = document.getElementById("metaSource");
+
+    const HEART_SVG = `<svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+
+    function loadFavorites() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveFavorites() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(favorites));
+      } catch (e) {
+        console.warn("无法写入 localStorage:", e);
+      }
+      updateFavCount();
+    }
+
+    function isFavorited(imgUrl) {
+      return favorites.some(item => item.image === imgUrl);
+    }
+
+    function toggleFavorite(item, event) {
+      if (event) event.stopPropagation();
+      const idx = favorites.findIndex(fav => fav.image === item.image);
+      if (idx >= 0) {
+        favorites.splice(idx, 1);
+      } else {
+        favorites.unshift({
+          title: item.title || "已收藏壁纸",
+          category: item.category || "favorites",
+          source: item.source || "本地收藏",
+          photographer: item.photographer || "精选创作者",
+          image: item.image,
+          week_label: item.week_label || "已收藏"
+        });
+      }
+      saveFavorites();
+      syncModalFavState(item.image);
+      renderGallery();
+    }
+
+    function updateFavCount() {
+      favTabBtn.textContent = `我的收藏 (${favorites.length})`;
+    }
+
+    function setBackupStatus(msg, isError = false) {
+      backupStatus.textContent = msg;
+      backupStatus.style.color = isError ? "var(--fav-color)" : "var(--text-secondary)";
+    }
+
+    function exportFavoritesJson() {
+      if (!favorites.length) {
+        setBackupStatus("当前没有可导出的收藏条目", true);
+        return;
+      }
+      const payload = {
+        app: "iphone13pro-wallpapers",
+        version: 1,
+        exported_at: new Date().toISOString(),
+        items: favorites
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const dateStr = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `wallpapers-favorites-${dateStr}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      setBackupStatus(`已导出 ${favorites.length} 条收藏`);
+    }
+
+    function parseImportedItems(data) {
+      const rawList = Array.isArray(data)
+        ? data
+        : (data && Array.isArray(data.items) ? data.items : null);
+      if (!rawList) return null;
+
+      return rawList
+        .filter(item => item && typeof item.image === "string" && /^https?:\/\//i.test(item.image.trim()))
+        .map(item => ({
+          title: typeof item.title === "string" && item.title.trim() ? item.title.trim().slice(0, 60) : "已收藏壁纸",
+          category: typeof item.category === "string" && item.category.trim() ? item.category.trim() : "favorites",
+          source: typeof item.source === "string" && item.source.trim() ? item.source.trim() : "本地收藏",
+          photographer: typeof item.photographer === "string" && item.photographer.trim() ? item.photographer.trim() : "精选创作者",
+          image: item.image.trim(),
+          week_label: typeof item.week_label === "string" && item.week_label.trim() ? item.week_label.trim() : "已收藏"
+        }));
+    }
+
+    function handleImportFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || ""));
+          const validItems = parseImportedItems(parsed);
+          if (!validItems || !validItems.length) {
+            setBackupStatus("JSON 文件中未找到有效的壁纸收藏记录", true);
+            return;
+          }
+
+          const existingSet = new Set(favorites.map(f => f.image));
+          let addedCount = 0;
+          for (const item of validItems) {
+            if (!existingSet.has(item.image)) {
+              existingSet.add(item.image);
+              favorites.push(item);
+              addedCount += 1;
+            }
+          }
+
+          saveFavorites();
+          renderGallery();
+          setBackupStatus(`导入完成：新增 ${addedCount} 条，去重跳过 ${validItems.length - addedCount} 条`);
+        } catch {
+          setBackupStatus("JSON 格式无效，请检查备份文件", true);
+        } finally {
+          importFileInput.value = "";
+        }
+      };
+      reader.onerror = () => {
+        setBackupStatus("读取文件失败", true);
+        importFileInput.value = "";
+      };
+      reader.readAsText(file, "utf-8");
+    }
+
+    importFavBtn.addEventListener("click", () => importFileInput.click());
+    importFileInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      handleImportFile(file);
+    });
+    exportFavBtn.addEventListener("click", exportFavoritesJson);
+
+    function syncModalFavState(imgUrl) {
+      const active = isFavorited(imgUrl);
+      modalFavBtn.classList.toggle("active", active);
+      modalFavText.textContent = active ? "已收藏" : "收藏";
+    }
+
+    async function loadWallpapers() {
+      updateFavCount();
+      try {
+        const res = await fetch(`./wallpapers.json?t=${Date.now()}`);
+        remoteWallpapers = await res.json();
+      } catch (err) {
+        remoteWallpapers = [];
+      }
+      buildWeekBar();
+      renderGallery();
+    }
+
+    function buildWeekBar() {
+      const weekMap = new Map();
+      remoteWallpapers.forEach(item => {
+        if (item.week_id && !weekMap.has(item.week_id)) {
+          weekMap.set(item.week_id, item.week_label || item.week_id);
+        }
+      });
+
+      const sortedWeeks = Array.from(weekMap.entries()).sort((a, b) => b[0].localeCompare(a[0]));
+
+      const buttonsHtml = [
+        `<button class="week-btn active" data-week="all">全部归档 (${remoteWallpapers.length})</button>`,
+        ...sortedWeeks.map(([id, label], idx) =>
+          `<button class="week-btn" data-week="${id}">${idx === 0 ? label + " · 最新" : label}</button>`
+        )
+      ].join("");
+
+      weekBarEl.innerHTML = buttonsHtml;
+
+      weekBarEl.querySelectorAll(".week-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          weekBarEl.querySelectorAll(".week-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentWeek = btn.dataset.week;
+          if (currentCategory === "favorites") {
+            currentCategory = "all";
+            categoryBtns.forEach(b => b.classList.toggle("active", b.dataset.category === "all"));
+          }
+          renderGallery();
+        });
+      });
+    }
+
+    function getDisplayItems() {
+      if (currentCategory === "favorites") {
+        return favorites;
+      }
+      return remoteWallpapers.filter(item => {
+        const matchWeek = currentWeek === "all" || item.week_id === currentWeek;
+        const matchCategory = currentCategory === "all" || item.category === currentCategory;
+        return matchWeek && matchCategory;
+      });
+    }
+
+    function renderGallery() {
+      const isFavView = currentCategory === "favorites";
+      backupToolbar.classList.toggle("visible", isFavView);
+      if (!isFavView) {
+        backupStatus.textContent = "";
+      }
+
+      const filtered = getDisplayItems();
+
+      if (!filtered.length) {
+        const emptyMsg = isFavView
+          ? "还没有收藏壁纸，点击任意壁纸右上角心形即可永久保存在本地，或点击上方「导入 JSON」恢复备份"
+          : "当前筛选条件下暂无壁纸";
+        galleryEl.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--text-secondary);">${emptyMsg}</p>`;
+        return;
+      }
+
+      galleryEl.innerHTML = filtered.map((item, index) => {
+        const favActive = isFavorited(item.image);
+        return `
+          <article class="card" data-index="${index}">
+            <div class="preview-box">
+              <img src="${item.image}" alt="${item.title}" loading="lazy" />
+              <div class="card-top-bar">
+                <span class="week-badge">${item.week_label || "精选"}</span>
+                <button class="heart-btn ${favActive ? "active" : ""}" type="button" title="${favActive ? "取消收藏" : "加入收藏"}" data-fav-index="${index}">
+                  ${HEART_SVG}
+                </button>
+              </div>
+              <div class="lockscreen-overlay">
+                <div class="lock-date">12月14日 星期一</div>
+                <div class="lock-time">09:41</div>
+              </div>
+            </div>
+            <div class="card-meta">
+              <span class="card-title">${item.title}</span>
+              <span class="card-source">${item.source}</span>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      galleryEl.querySelectorAll(".card").forEach(card => {
+        const idx = Number(card.dataset.index);
+        const item = filtered[idx];
+        card.addEventListener("click", () => openPreviewAt(filtered, idx));
+
+        const heartBtn = card.querySelector(".heart-btn");
+        heartBtn.addEventListener("click", (e) => toggleFavorite(item, e));
+      });
+    }
+
+    categoryBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        categoryBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCategory = btn.dataset.category;
+        renderGallery();
+      });
+    });
+
+    function renderModalItem() {
+      if (!activeList.length || activeIndex < 0 || activeIndex >= activeList.length) return;
+      const item = activeList[activeIndex];
+
+      modalImg.src = item.image;
+      downloadLink.href = item.image;
+      metaIndex.textContent = `${activeIndex + 1} / ${activeList.length}`;
+      metaPhotographer.textContent = item.photographer || "精选创作者";
+      metaSource.textContent = item.source || "精选图库";
+      syncModalFavState(item.image);
+
+      prevBtn.disabled = activeIndex <= 0;
+      nextBtn.disabled = activeIndex >= activeList.length - 1;
+
+      modalFavBtn.onclick = () => toggleFavorite(item, null);
+
+      qrcodeContainer.innerHTML = "";
+      if (typeof QRCode !== "undefined") {
+        new QRCode(qrcodeContainer, {
+          text: item.image,
+          width: 272,
+          height: 272,
+          colorDark: "#1d1d1f",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      }
+    }
+
+    function openPreviewAt(list, index) {
+      activeList = list;
+      activeIndex = index;
+      renderModalItem();
+      modal.classList.add("open");
+    }
+
+    function stepPreview(delta) {
+      const targetIndex = activeIndex + delta;
+      if (targetIndex >= 0 && targetIndex < activeList.length) {
+        activeIndex = targetIndex;
+        renderModalItem();
+      }
+    }
+
+    prevBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      stepPreview(-1);
+    });
+
+    nextBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      stepPreview(1);
+    });
+
+    closeModal.addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("open");
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!modal.classList.contains("open")) return;
+      if (e.key === "Escape") {
+        modal.classList.remove("open");
+      } else if (e.key === "ArrowLeft") {
+        stepPreview(-1);
+      } else if (e.key === "ArrowRight") {
+        stepPreview(1);
+      }
+    });
+
+    loadWallpapers();
+  </script>
+</body>
+</html>
