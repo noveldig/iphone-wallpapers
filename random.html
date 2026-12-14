@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Random Wallpaper</title>
+  <style>
+    :root {
+      --bg: #fbfbfd;
+      --text: #1d1d1f;
+      --sub: #86868b;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000000;
+        --text: #f5f5f7;
+        --sub: #86868b;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", sans-serif;
+      padding: 24px;
+      text-align: center;
+      gap: 12px;
+    }
+    .status { font-size: 15px; font-weight: 500; }
+    .detail { font-size: 12px; color: var(--sub); max-width: 360px; word-break: break-all; }
+    .fallback-link {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--text);
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="status" id="status">正在随机匹配壁纸...</div>
+  <div class="detail" id="detail">1170 × 2532 · 19.5:9</div>
+  <a class="fallback-link" id="fallbackLink" href="#" style="display:none;">若未自动跳转，请点此打开原图</a>
+
+  <script>
+    const STORAGE_KEY = "iphone13pro_favorite_wallpapers_v1";
+    const statusEl = document.getElementById("status");
+    const detailEl = document.getElementById("detail");
+    const fallbackEl = document.getElementById("fallbackLink");
+
+    function getRequestedCategory() {
+      const params = new URLSearchParams(window.location.search);
+      const raw = (params.get("category") || "all").trim().toLowerCase();
+      const aliasMap = {
+        "all": "all",
+        "全部": "all",
+        "apple": "apple",
+        "极简": "apple",
+        "极简科技": "apple",
+        "photography": "photography",
+        "photo": "photography",
+        "摄影": "photography",
+        "自然摄影": "photography",
+        "oled": "oled",
+        "dark": "oled",
+        "纯黑": "oled",
+        "oled纯黑": "oled",
+        "favorites": "favorites",
+        "fav": "favorites",
+        "收藏": "favorites",
+        "我的收藏": "favorites"
+      };
+      return aliasMap[raw] || raw;
+    }
+
+    function loadLocalFavorites() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    async function pickAndRedirect() {
+      const category = getRequestedCategory();
+      let pool = [];
+
+      try {
+        const res = await fetch(`./wallpapers.json?t=${Date.now()}`, { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data)) {
+            pool = data;
+          }
+        }
+      } catch (e) {
+        console.warn("读取 wallpapers.json 失败:", e);
+      }
+
+      if (category === "favorites") {
+        pool = loadLocalFavorites();
+      } else if (category !== "all") {
+        const matched = pool.filter(item => (item.category || "").toLowerCase() === category);
+        if (matched.length > 0) {
+          pool = matched;
+        }
+      }
+
+      if (!pool.length) {
+        statusEl.textContent = "未找到可用壁纸";
+        detailEl.textContent = `分类参数: ${category}，请检查 wallpapers.json 或本地收藏。`;
+        return;
+      }
+
+      const randomIndex = Math.floor(Math.random() * pool.length);
+      const chosen = pool[randomIndex];
+      const targetUrl = chosen.image;
+
+      statusEl.textContent = chosen.title || "已匹配精选壁纸";
+      detailEl.textContent = `${chosen.source || "精选图库"} · ${chosen.photographer || "创作者"}`;
+      fallbackEl.href = targetUrl;
+      fallbackEl.style.display = "inline-block";
+
+      // 直接跳转至无损原图链接，方便 iOS 快捷指令下载/设为墙纸
+      window.location.replace(targetUrl);
+    }
+
+    pickAndRedirect();
+  </script>
+</body>
+</html>
