@@ -1,11 +1,191 @@
 [
   {
+    "id": "apple-ba0d1b4bd9",
+    "title": "极简抽象 #1",
+    "category": "apple",
+    "source": "精选极简",
+    "photographer": "Picsum 精选",
+    "image": "https://noveldig.github.io/iphone-wallpapers/cache/2026-W51/apple-ba0d1b4bd9.jpg",
+    "week_id": "2026-W51",
+    "week_label": "2026年第51周"
+  },
+  {
+    "id": "apple-9214ac12d3",
+    "title": "极简抽象 #2",
+    "category": "apple",
+    "source": "精选极简",
+    "photographer": "Picsum 精选",
+    "image": "https://noveldig.github.io/iphone-wallpapers/cache/2026-W51/apple-9214ac12d3.jpg",
+    "week_id": "2026-W51",
+    "week_label": "2026年第51周"
+  },
+  {
+    "id": "apple-e8e1024b2b",
+    "title": "极简抽象 #3",
+    "category": "apple",
+    "source": "精选极简",
+    "photographer": "Picsum 精选",
+    "image": "https://noveldig.github.io/iphone-wallpapers/cache/2026-W51/apple-e8e1024b2b.jpg",
+    "week_id": "2026-W51",
+    "week_label": "2026年第51周"
+  },
+  {
+    "id": "apple-4331aaba25",
+    "title": "极简抽象 #4",
+    "category": "apple",
+    "source": "精选极简",
+    "photographer": "Picsum 精选",
+    "image": "https://noveldig.github.io/iphone-wallpapers/cache/2026-W51/apple-4331aaba25.jpg",
+    "week_id": "2026-W51",
+    "week_label": "2026年第51周"
+  },
+  {
+    "id": "apple-ba49357b05",
+    "title": "极简抽象 #5",
+    "category": "apple",
+    "source": "精选极简",
+    "photographer": "Picsum 精选",
+    "image": "https://noveldig.github.io/iphone-wallpapers/cache/2026-W51/apple-ba49357b05.jpg",
+    "week_id": "2026-W51",
+    "week_label": "2026年第51周"
+  },
+  {
+    "id": "apple-7c686fcc81",
+    "title": "极简抽象 #6",
+    "category": "apple",
+    "source": "精选极简",
+    "photographer": "Picsum 精选",
+    "image": "https://noveldig.github.io/iphone-wallpapers/cache/2026-W51/apple-7c686fcc81.jpg",
+    "week_id": "2026-W51",
+    "week_label": "2026年第51周"
+  },
+  {
+    "id": "photography-fc242fcbc5",
+    "title": "自然风光 #1",
+    "category": "photography",
+    "source": "精选摄影",
+    "photographer": "Picsum 精选",
+    "image": "https://noveldig.github.io/iphone-wallpapers/cache/2026-W51/photography-fc242fcbc5.jpg",
+    "week_id": "2026-W51",
+    "week_label": "2026年第51周"
+  },
+  {
+    "id": "photography-277a081de0",
+    "title": "自然风光 #2",
+    "category": "photography",
+    "source": "精选摄影",
+    "photographer": "Picsum 精选",
+    "image": "https://noveldig.github.io/iphone-wallpapers/cache/2026-W51/photography-277a081de0.jpg",
+    "week_id": "2026-W51",
+    "week_label": "2026年第51周"
+  },
+  {
+    "id": "photography-fadcc6f3bc",
+    "title": "自然风光 #3",
+    "category": "photography",
+    "source": "精选摄影",
+    "photographer": "Picsum 精选",
+    "image": "https://noveldig.github.io/iphone-wallpapers/cache/2026-W51/photography-fadcc6f3bc.jpg",
+    "week_id": "2026-W51",
+    "week_label": "2026年第51周"
+  },
+  {
+    "id": "photography-06db6d8453",
+    "title": "自然风光 #4",
+    "category": "photography",
+    "source": "精选摄影",
+    "photographer": "Picsum 精选",
+    "image": "https://noveldig.github.io/iphone-wallpapers/cache/2026-W51/photography-06db6d8453.jpg",
+    "week_id": "2026-W51",
+    "week_label": "2026年第51周"
+  },
+  {
+    "id": "photography-561c985b9d",
+    "title": "自然风光 #5",
+    "category": "photography",
+    "source": "精选摄影",
+    "photographer": "Picsum 精选",
+    "image": "https://noveldig.github.io/iphone-wallpapers/cache/2026-W51/photography-561c985b9d.jpg",
+    "week_id": "2026-W51",
+    "week_label": "2026年第51周"
+  },
+  {
+    "id": "photography-26c33b7ca1",
+    "title": "自然风光 #6",
+    "category": "photography",
+    "source": "精选摄影",
+    "photographer": "Picsum 精选",
+    "image": "https://noveldig.github.io/iphone-wallpapers/cache/2026-W51/photography-26c33b7ca1.jpg",
+    "week_id": "2026-W51",
+    "week_label": "2026年第51周"
+  },
+  {
+    "id": "oled-c0f19c7aae",
+    "title": "深邃纯黑 #1",
+    "category": "oled",
+    "source": "精选纯黑",
+    "photographer": "Picsum 精选",
+    "image": "https://noveldig.github.io/iphone-wallpapers/cache/2026-W51/oled-c0f19c7aae.jpg",
+    "week_id": "2026-W51",
+    "week_label": "2026年第51周"
+  },
+  {
+    "id": "oled-d6dc7a1359",
+    "title": "深邃纯黑 #2",
+    "category": "oled",
+    "source": "精选纯黑",
+    "photographer": "Picsum 精选",
+    "image": "https://noveldig.github.io/iphone-wallpapers/cache/2026-W51/oled-d6dc7a1359.jpg",
+    "week_id": "2026-W51",
+    "week_label": "2026年第51周"
+  },
+  {
+    "id": "oled-b742049280",
+    "title": "深邃纯黑 #3",
+    "category": "oled",
+    "source": "精选纯黑",
+    "photographer": "Picsum 精选",
+    "image": "https://noveldig.github.io/iphone-wallpapers/cache/2026-W51/oled-b742049280.jpg",
+    "week_id": "2026-W51",
+    "week_label": "2026年第51周"
+  },
+  {
+    "id": "oled-c3c142516e",
+    "title": "深邃纯黑 #4",
+    "category": "oled",
+    "source": "精选纯黑",
+    "photographer": "Picsum 精选",
+    "image": "https://noveldig.github.io/iphone-wallpapers/cache/2026-W51/oled-c3c142516e.jpg",
+    "week_id": "2026-W51",
+    "week_label": "2026年第51周"
+  },
+  {
+    "id": "oled-04c72a2ed2",
+    "title": "深邃纯黑 #5",
+    "category": "oled",
+    "source": "精选纯黑",
+    "photographer": "Picsum 精选",
+    "image": "https://noveldig.github.io/iphone-wallpapers/cache/2026-W51/oled-04c72a2ed2.jpg",
+    "week_id": "2026-W51",
+    "week_label": "2026年第51周"
+  },
+  {
+    "id": "oled-d0a371c32c",
+    "title": "深邃纯黑 #6",
+    "category": "oled",
+    "source": "精选纯黑",
+    "photographer": "Picsum 精选",
+    "image": "https://noveldig.github.io/iphone-wallpapers/cache/2026-W51/oled-d0a371c32c.jpg",
+    "week_id": "2026-W51",
+    "week_label": "2026年第51周"
+  },
+  {
     "id": "apple-cc49b01316",
     "title": "极简抽象 #1",
     "category": "apple",
     "source": "精选极简",
     "photographer": "Picsum 精选",
-    "image": "./cache/2026-W51/apple-cc49b01316.jpg",
+    "image": "https://noveldig.github.io/iphone-wallpapers/cache/2026-W51/apple-cc49b01316.jpg",
     "week_id": "2026-W51",
     "week_label": "2026年第51周"
   },
@@ -15,7 +195,7 @@
     "category": "apple",
     "source": "精选极简",
     "photographer": "Picsum 精选",
-    "image": "./cache/2026-W51/apple-3d215925a5.jpg",
+    "image": "https://noveldig.github.io/iphone-wallpapers/cache/2026-W51/apple-3d215925a5.jpg",
     "week_id": "2026-W51",
     "week_label": "2026年第51周"
   },
@@ -25,7 +205,7 @@
     "category": "apple",
     "source": "精选极简",
     "photographer": "Picsum 精选",
-    "image": "./cache/2026-W51/apple-c03b886fb1.jpg",
+    "image": "https://noveldig.github.io/iphone-wallpapers/cache/2026-W51/apple-c03b886fb1.jpg",
     "week_id": "2026-W51",
     "week_label": "2026年第51周"
   },
@@ -35,7 +215,7 @@
     "category": "apple",
     "source": "精选极简",
     "photographer": "Picsum 精选",
-    "image": "./cache/2026-W51/apple-ce58002b99.jpg",
+    "image": "https://noveldig.github.io/iphone-wallpapers/cache/2026-W51/apple-ce58002b99.jpg",
     "week_id": "2026-W51",
     "week_label": "2026年第51周"
   },
@@ -45,7 +225,7 @@
     "category": "apple",
     "source": "精选极简",
     "photographer": "Picsum 精选",
-    "image": "./cache/2026-W51/apple-3271d22dfe.jpg",
+    "image": "https://noveldig.github.io/iphone-wallpapers/cache/2026-W51/apple-3271d22dfe.jpg",
     "week_id": "2026-W51",
     "week_label": "2026年第51周"
   },
@@ -55,7 +235,7 @@
     "category": "apple",
     "source": "精选极简",
     "photographer": "Picsum 精选",
-    "image": "./cache/2026-W51/apple-a24e45de24.jpg",
+    "image": "https://noveldig.github.io/iphone-wallpapers/cache/2026-W51/apple-a24e45de24.jpg",
     "week_id": "2026-W51",
     "week_label": "2026年第51周"
   },
@@ -65,7 +245,7 @@
     "category": "photography",
     "source": "精选摄影",
     "photographer": "Picsum 精选",
-    "image": "./cache/2026-W51/photography-8b03d4391a.jpg",
+    "image": "https://noveldig.github.io/iphone-wallpapers/cache/2026-W51/photography-8b03d4391a.jpg",
     "week_id": "2026-W51",
     "week_label": "2026年第51周"
   },
@@ -75,7 +255,7 @@
     "category": "photography",
     "source": "精选摄影",
     "photographer": "Picsum 精选",
-    "image": "./cache/2026-W51/photography-f29f596913.jpg",
+    "image": "https://noveldig.github.io/iphone-wallpapers/cache/2026-W51/photography-f29f596913.jpg",
     "week_id": "2026-W51",
     "week_label": "2026年第51周"
   },
@@ -85,7 +265,7 @@
     "category": "photography",
     "source": "精选摄影",
     "photographer": "Picsum 精选",
-    "image": "./cache/2026-W51/photography-91d914bab8.jpg",
+    "image": "https://noveldig.github.io/iphone-wallpapers/cache/2026-W51/photography-91d914bab8.jpg",
     "week_id": "2026-W51",
     "week_label": "2026年第51周"
   },
@@ -95,7 +275,7 @@
     "category": "photography",
     "source": "精选摄影",
     "photographer": "Picsum 精选",
-    "image": "./cache/2026-W51/photography-d080ade259.jpg",
+    "image": "https://noveldig.github.io/iphone-wallpapers/cache/2026-W51/photography-d080ade259.jpg",
     "week_id": "2026-W51",
     "week_label": "2026年第51周"
   },
@@ -105,7 +285,7 @@
     "category": "photography",
     "source": "精选摄影",
     "photographer": "Picsum 精选",
-    "image": "./cache/2026-W51/photography-7257ef8803.jpg",
+    "image": "https://noveldig.github.io/iphone-wallpapers/cache/2026-W51/photography-7257ef8803.jpg",
     "week_id": "2026-W51",
     "week_label": "2026年第51周"
   },
@@ -115,7 +295,7 @@
     "category": "photography",
     "source": "精选摄影",
     "photographer": "Picsum 精选",
-    "image": "./cache/2026-W51/photography-61034e77bd.jpg",
+    "image": "https://noveldig.github.io/iphone-wallpapers/cache/2026-W51/photography-61034e77bd.jpg",
     "week_id": "2026-W51",
     "week_label": "2026年第51周"
   },
@@ -125,7 +305,7 @@
     "category": "oled",
     "source": "精选纯黑",
     "photographer": "Picsum 精选",
-    "image": "./cache/2026-W51/oled-867985f625.jpg",
+    "image": "https://noveldig.github.io/iphone-wallpapers/cache/2026-W51/oled-867985f625.jpg",
     "week_id": "2026-W51",
     "week_label": "2026年第51周"
   },
@@ -135,7 +315,7 @@
     "category": "oled",
     "source": "精选纯黑",
     "photographer": "Picsum 精选",
-    "image": "./cache/2026-W51/oled-6bf99f6c27.jpg",
+    "image": "https://noveldig.github.io/iphone-wallpapers/cache/2026-W51/oled-6bf99f6c27.jpg",
     "week_id": "2026-W51",
     "week_label": "2026年第51周"
   },
@@ -145,7 +325,7 @@
     "category": "oled",
     "source": "精选纯黑",
     "photographer": "Picsum 精选",
-    "image": "./cache/2026-W51/oled-39d7485834.jpg",
+    "image": "https://noveldig.github.io/iphone-wallpapers/cache/2026-W51/oled-39d7485834.jpg",
     "week_id": "2026-W51",
     "week_label": "2026年第51周"
   },
@@ -155,7 +335,7 @@
     "category": "oled",
     "source": "精选纯黑",
     "photographer": "Picsum 精选",
-    "image": "./cache/2026-W51/oled-ca9b422a40.jpg",
+    "image": "https://noveldig.github.io/iphone-wallpapers/cache/2026-W51/oled-ca9b422a40.jpg",
     "week_id": "2026-W51",
     "week_label": "2026年第51周"
   },
@@ -165,7 +345,7 @@
     "category": "oled",
     "source": "精选纯黑",
     "photographer": "Picsum 精选",
-    "image": "./cache/2026-W51/oled-b5418d4d9c.jpg",
+    "image": "https://noveldig.github.io/iphone-wallpapers/cache/2026-W51/oled-b5418d4d9c.jpg",
     "week_id": "2026-W51",
     "week_label": "2026年第51周"
   },
@@ -175,7 +355,7 @@
     "category": "oled",
     "source": "精选纯黑",
     "photographer": "Picsum 精选",
-    "image": "./cache/2026-W51/oled-8110f11fb7.jpg",
+    "image": "https://noveldig.github.io/iphone-wallpapers/cache/2026-W51/oled-8110f11fb7.jpg",
     "week_id": "2026-W51",
     "week_label": "2026年第51周"
   }
