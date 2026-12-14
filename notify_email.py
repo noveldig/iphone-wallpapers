@@ -5,23 +5,36 @@ import urllib.request
 RESEND_API_KEY = os.environ.get("RESEND_API_KEY", "").strip()
 NOTIFY_EMAIL = os.environ.get("NOTIFY_EMAIL", "").strip()
 SITE_URL = os.environ.get("SITE_URL", "").strip()
-SENDER_EMAIL = os.environ.get("SENDER_EMAIL", "Wallpaper Hub <onboarding@resend.dev>").strip()
+SENDER_EMAIL = os.environ.get(
+    "SENDER_EMAIL", "Wallpaper Hub <onboarding@resend.dev>"
+).strip()
 
 
 def send_weekly_digest():
     if not RESEND_API_KEY or not NOTIFY_EMAIL:
-        print("未配置 RESEND_API_KEY 或 NOTIFY_EMAIL，跳过邮件发送。")
+        print("缺少 RESEND_API_KEY 或 NOTIFY_EMAIL，已跳过 Resend 邮件通知。")
+        return
+
+    if not os.path.exists("wallpapers.json"):
+        print("未找到 wallpapers.json，已跳过邮件通知。")
         return
 
     with open("wallpapers.json", "r", encoding="utf-8") as f:
         wallpapers = json.load(f)
 
     if not wallpapers:
+        print("wallpapers.json 为空，已跳过邮件通知。")
         return
 
     latest_week = wallpapers[0].get("week_id")
-    current_week_items = [w for w in wallpapers if w.get("week_id") == latest_week] or wallpapers
-    week_title = current_week_items[0].get("week_label", "本周") if current_week_items else "本周"
+    current_week_items = [
+        w for w in wallpapers if w.get("week_id") == latest_week
+    ] or wallpapers
+    week_title = (
+        current_week_items[0].get("week_label", "本周")
+        if current_week_items
+        else "本周"
+    )
 
     seen_cats = set()
     featured = []
@@ -83,8 +96,11 @@ def send_weekly_digest():
         method="POST",
     )
 
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        print("Resend 邮件发送成功:", resp.read().decode("utf-8"))
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            print("Resend 邮件发送成功:", resp.read().decode("utf-8"))
+    except Exception as e:
+        print(f"Resend 邮件发送失败（已忽略不影响主流程）: {e}")
 
 
 if __name__ == "__main__":
