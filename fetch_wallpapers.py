@@ -8,6 +8,9 @@ import urllib.request
 
 OUTPUT_FILE = "wallpapers.json"
 CACHE_DIR = "cache"
+SITE_BASE_URL = os.environ.get(
+    "SITE_BASE_URL", "https://noveldig.github.io/iphone-wallpapers"
+).rstrip("/")
 ENABLE_LOCAL_CACHE = os.environ.get("ENABLE_LOCAL_CACHE", "").strip().lower() in (
     "1",
     "true",
@@ -63,7 +66,8 @@ def maybe_cache_image(photo_id: str, image_url: str, week_id: str) -> str:
         if content:
             with open(local_path, "wb") as f:
                 f.write(content)
-    return f"./{local_path.replace(os.sep, '/')}"
+    rel_path = local_path.replace(os.sep, "/")
+    return f"{SITE_BASE_URL}/{rel_path}"
 
 
 def cleanup_expired_cache(kept_weeks: set[str]) -> None:
@@ -96,7 +100,6 @@ def build_category_items(
         photo_id = f"{cat_config['category']}-{short_hash}"
         encoded_seed = urllib.parse.quote(short_hash)
 
-        # 1170 x 2532 竖屏高清图源，按 seed 固定对应图片
         img_url = f"https://picsum.photos/seed/{encoded_seed}/1170/2532"
 
         try:
@@ -140,16 +143,21 @@ def main():
     week_id, week_label = get_current_week_info()
     existing_items = load_existing_wallpapers()
 
-    # 清理历史遗留的失效 loremflickr 链接，避免前端出现破图
     cleaned_existing = []
     existing_urls = set()
     for item in existing_items:
-        img = item.get("image", "")
-        if "loremflickr.com" in img:
+        img = item.get("image", "").strip()
+        if not img or "loremflickr.com" in img:
             continue
+        # 若历史条目为相对路径，自动补全为绝对 URL
+        if img.startswith("./"):
+            img = f"{SITE_BASE_URL}/{img[2:]}"
+        elif img.startswith("/"):
+            img = f"{SITE_BASE_URL}{img}"
+        item["image"] = img
         item.setdefault("week_id", week_id)
         item.setdefault("week_label", week_label)
-        if img and img not in existing_urls:
+        if img not in existing_urls:
             existing_urls.add(img)
             cleaned_existing.append(item)
 
