@@ -22,7 +22,7 @@ jobs:
 
       - name: Scrape Pexels wallpapers by category
         env:
-          ENABLE_LOCAL_CACHE: "false"
+          ENABLE_LOCAL_CACHE: "true"
         run: python fetch_wallpapers.py
 
       - name: Commit and push updated JSON and cache
